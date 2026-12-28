@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alex Carbon Group | Home</title>
+<style>
+  :root{
+    --navy:#1d2557;
+    --navy-dark:#131a3d;
+    --gray:#8c9096;
+    --gray-light:#eef0f3;
+    --text:#2b2f38;
+    --white:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  body{font-family:Arial,Helvetica,sans-serif;color:var(--text);background:var(--white);line-height:1.6}
+  a{color:inherit}
+  img{max-width:100%;display:block}
+
+  /* ---------- Header ---------- */
+  header{position:sticky;top:0;z-index:100;background:var(--navy);box-shadow:0 2px 8px rgba(0,0,0,.2)}
+  .nav{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:12px 20px;gap:16px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--white)}
+  .brand svg{width:56px;height:auto}
+  .brand span{font-weight:700;font-size:15px;letter-spacing:.5px}
+  .menu{display:flex;gap:22px;align-items:center;list-style:none}
+  .menu a{color:var(--white);text-decoration:none;font-size:15px;opacity:.9}
+  .menu a:hover{opacity:1;border-bottom:2px solid var(--gray);padding-bottom:2px}
+  .lang-btn{background:transparent;border:1px solid var(--gray);color:var(--white);padding:6px 12px;border-radius:4px;cursor:pointer;font-family:Arial,sans-serif;font-size:14px}
+  .lang-btn:hover{background:var(--gray)}
+
+  /* ---------- Hero ---------- */
+  .hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-dark) 100%);color:var(--white);padding:90px 20px;text-align:center;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-80px;bottom:-80px;width:320px;height:320px;border:40px solid rgba(140,144,150,.25);border-radius:50%}
+  .hero h1{font-size:44px;margin-bottom:14px;letter-spacing:1px}
+  .hero p{font-size:18px;color:#d5d8de;max-width:680px;margin:auto}
+  .hero .bar{width:90px;height:4px;background:var(--gray);margin:24px auto 0}
+
+  /* ---------- Sections ---------- */
+  section{min-height:100vh;display:flex;align-items:center;padding:100px 20px;position:relative;overflow:hidden}
+  section .wrap{width:100%}
+  #history{background:var(--white)}
+  #products{background:var(--gray-light)}
+  #contact{background:linear-gradient(180deg,#ffffff 0%,#f3f4f6 100%)}
+  section::before{content:attr(data-num);position:absolute;top:24px;right:40px;font-size:140px;font-weight:700;color:rgba(29,37,87,.05);line-height:1;pointer-events:none}
+  [dir="rtl"] section::before{right:auto;left:40px}
+  section::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(90deg,var(--navy),var(--gray),var(--navy),var(--gray));background-size:200% 100%;animation:flow 6s linear infinite}
+  .wrap{max-width:1100px;margin:auto}
+  .alt{background:var(--gray-light)}
+  h2.title{color:var(--navy);font-size:34px;margin-bottom:10px}
+  .subtitle{color:var(--gray);font-size:16px;margin-bottom:40px;text-transform:uppercase;letter-spacing:2px;font-weight:700}
+
+  /* History */
+  .history-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:50px;align-items:center}
+  .history-grid p{margin-bottom:16px;font-size:17px}
+  .founded{background:var(--navy);color:var(--white);padding:40px;border-radius:6px;text-align:center;border-bottom:6px solid var(--gray)}
+  .founded .year{font-size:64px;font-weight:700;line-height:1}
+  .founded .label{text-transform:uppercase;letter-spacing:2px;color:#cfd3da;margin-top:10px;font-size:14px}
+  .timeline{margin-top:50px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .tl-item{background:var(--white);border-top:4px solid var(--navy);padding:24px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+  .tl-item h3{color:var(--navy);margin-bottom:8px}
+  .tl-item p{font-size:15px;color:#555}
+
+  /* Products */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px;margin-bottom:60px}
+  .card{background:var(--white);border:1px solid #dde0e5;border-radius:6px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(29,37,87,.15)}
+  .card .thumb{height:170px;background:linear-gradient(135deg,var(--navy),var(--gray));display:flex;align-items:center;justify-content:center;color:var(--white);font-size:44px;font-weight:700}
+  .card .body{padding:20px}
+  .card h3{color:var(--navy);margin-bottom:6px}
+  .card p{font-size:15px;color:#555}
+  .gallery-title{color:var(--navy);font-size:24px;margin-bottom:20px}
+  .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+  .gallery .tile{height:180px;border-radius:4px;background:linear-gradient(160deg,#c9ccd2,#8c9096);display:flex;align-items:flex-end;padding:12px;color:var(--white);font-size:14px;font-weight:700}
+  .gallery .tile:nth-child(3n){background:linear-gradient(160deg,#3a4375,var(--navy))}
+  .gallery .tile:nth-child(4n){background:linear-gradient(160deg,#a7abb2,#5d6168)}
+
+  /* Contact */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+  form{display:flex;flex-direction:column;gap:14px}
+  label{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:4px;display:block}
+  input,select,textarea{width:100%;padding:12px;border:1px solid #c5c9d0;border-radius:4px;font-family:Arial,sans-serif;font-size:15px;background:var(--white)}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--navy);border-color:var(--navy)}
+  textarea{min-height:110px;resize:vertical}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .btn{background:var(--navy);color:var(--white);border:none;padding:14px;font-size:16px;font-weight:700;border-radius:4px;cursor:pointer;letter-spacing:.5px}
+  .btn:hover{background:var(--navy-dark)}
+  .note{font-size:13px;color:var(--gray)}
+  .info-box{background:var(--navy);color:var(--white);padding:30px;border-radius:6px}
+  .info-box h3{margin-bottom:18px;font-size:22px}
+  .info-item{display:flex;gap:12px;margin-bottom:16px;font-size:15px}
+  .info-item strong{display:block;color:#cfd3da;font-size:13px;text-transform:uppercase;letter-spacing:1px}
+  .info-item a{text-decoration:none;border-bottom:1px dotted var(--gray)}
+  .wa-btn{display:inline-block;margin-top:6px;background:#25d366;color:var(--white);padding:8px 14px;border-radius:4px;text-decoration:none;font-weight:700;font-size:14px}
+  .map{margin-top:40px;border-radius:6px;overflow:hidden;border:4px solid var(--navy);height:380px}
+  .map iframe{width:100%;height:100%;border:0}
+  .sent{display:none;background:#e3f4e8;color:#1e6b36;padding:12px;border-radius:4px;font-size:15px}
+
+  /* Footer */
+  footer{background:var(--navy-dark);color:#cfd3da;text-align:center;padding:28px 20px;font-size:14px}
+  footer a{color:var(--white)}
+
+  /* ---------- Arabic / RTL tweaks ---------- */
+  [dir="rtl"] .menu{flex-direction:row}
+  [dir="rtl"] .timeline,[dir="rtl"] .history-grid{direction:rtl}
+  [dir="rtl"] .info-item{flex-direction:row}
+  [dir="rtl"] .hero::after{right:auto;left:-80px}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:860px){
+    .history-grid,.contact-grid{grid-template-columns:1fr}
+    .timeline{grid-template-columns:1fr}
+    .hero h1{font-size:32px}
+    .menu{gap:12px}
+    .menu a{font-size:13px}
+    .brand span{display:none}
+  }
+  @media (max-width:560px){
+    .nav{flex-wrap:wrap;justify-content:center}
+    .menu{width:100%;justify-content:center;flex-wrap:wrap}
+    .row{grid-template-columns:1fr}
+    h2.title{font-size:28px}
+  }
+
+  /* ---------- Motion ---------- */
+  @keyframes flow{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+  @keyframes grow{from{width:0}to{width:90px}}
+  @keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(15px,-30px)}}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(140,144,150,.5)}50%{box-shadow:0 0 0 18px rgba(140,144,150,0)}}
+
+  .hero > *:not(.orb){position:relative;z-index:1}
+  .hero h1{animation:fadeUp 1s ease both}
+  .hero p{animation:fadeUp 1s .25s ease both}
+  .hero .bar{animation:grow 1s .5s ease both}
+  .orb{position:absolute;border-radius:50%;background:rgba(140,144,150,.15);animation:float 9s ease-in-out infinite;pointer-events:none}
+  .o1{width:240px;height:240px;top:-70px;left:6%}
+  .o2{width:120px;height:120px;bottom:40px;left:22%;animation-delay:2s}
+  .o3{width:70px;height:70px;top:28%;right:12%;animation-delay:4s}
+  .o4{width:160px;height:160px;top:10%;right:30%;animation-delay:1s;background:rgba(255,255,255,.04)}
+
+  .reveal{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+  .reveal.d1{transition-delay:.12s}
+  .reveal.d2{transition-delay:.25s}
+  .reveal.d3{transition-delay:.4s}
+
+  .brand svg{transition:transform .6s ease}
+  .brand:hover svg{transform:rotate(-8deg) scale(1.08)}
+  .founded{animation:pulse 3s ease-in-out infinite}
+  .tl-item{transition:transform .3s,box-shadow .3s}
+  .tl-item:hover{transform:translateY(-6px);box-shadow:0 14px 28px rgba(29,37,87,.15)}
+  .gallery .tile{transition:transform .4s ease,filter .4s ease;cursor:pointer}
+  .gallery .tile:hover{transform:scale(1.05);filter:brightness(1.1)}
+  .btn{transition:transform .2s,background .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .wa-btn{transition:transform .2s}
+  .wa-btn:hover{transform:translateY(-2px)}
+  .info-item{transition:transform .3s}
+  .info-item:hover{transform:translateX(6px)}
+  [dir="rtl"] .info-item:hover{transform:translateX(-6px)}
+
+  @media (max-width:560px){
+    section{min-height:auto;padding:70px 20px}
+    section::before{font-size:90px}
+  }
+
+  .menu a.active{opacity:1;border-bottom:2px solid var(--gray);padding-bottom:2px}
+  .link-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px}
+  .link-card{text-decoration:none;color:inherit;display:block}
+  .link-card h3{color:var(--navy);margin-bottom:6px;font-size:22px}
+  .link-card p{font-size:15px;color:#555}
+  .link-card .card-cta{display:inline-block;margin-top:12px;color:var(--navy);font-weight:700}
+</style>
+</head>
+<body>
+<header><nav class="nav"><a class="brand" href="#top">
+      <svg viewBox="0 0 220 110" aria-label="ACG logo">
+        <text x="0" y="92" font-family="Arial" font-weight="700" font-size="104" letter-spacing="-6"><tspan fill="#8fa0d8">A</tspan><tspan fill="#8fa0d8">C</tspan><tspan fill="#8c9096">G</tspan></text>
+      </svg>
+      <span data-i18n="brandName">ALEX CARBON GROUP</span>
+    </a><ul class="menu"><li><a href="index.html" data-i18n="navHome" class="active">Home</a></li><li><a href="history.html" data-i18n="navHistory">Our History</a></li><li><a href="products.html" data-i18n="navProducts">Products</a></li><li><a href="contact.html" data-i18n="navContact">Contact Us</a></li><li><button class="lang-btn" id="langToggle" type="button">عربي</button></li></ul></nav></header>
+
+<div id="top" class="hero">
+  <span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><span class="orb o4"></span>
+  <h1 data-i18n="heroTitle">Alex Carbon Group</h1>
+  <p data-i18n="heroSub">Quality carbon solutions built on decades of trust, precision and commitment.</p>
+  <div class="bar"></div>
+</div>
+<section class="alt" data-num="">
+  <div class="wrap">
+    <h2 class="title" data-i18n="navHistory">Our History</h2>
+    <p class="subtitle" data-i18n="historySub">Our story</p>
+    <div class="link-grid">
+      <a class="card link-card" href="history.html">
+        <div class="thumb">01</div>
+        <div class="body"><h3 data-i18n="historyTitle">Company History</h3><p data-i18n="historyP1">Ale Carbon Group was founded with a clear vision.</p><span class="card-cta" data-i18n="openPage">Open page →</span></div>
+      </a>
+      <a class="card link-card" href="products.html">
+        <div class="thumb">02</div>
+        <div class="body"><h3 data-i18n="productsTitle">Our Products</h3><p data-i18n="productsSub">What we offer</p><span class="card-cta" data-i18n="openPage">Open page →</span></div>
+      </a>
+      <a class="card link-card" href="contact.html">
+        <div class="thumb">03</div>
+        <div class="body"><h3 data-i18n="contactTitle">Contact Us</h3><p data-i18n="contactSub">Send an order request or get in touch</p><span class="card-cta" data-i18n="openPage">Open page →</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; <span id="year"></span> <span data-i18n="brandName">Alex Carbon Group</span>. <span data-i18n="rights">All rights reserved.</span></p>
+  <p><a href="https://www.alexcarbongroup.com">www.alexcarbongroup.com</a> &middot; <a href="mailto:info@alexcarbongroup.com">info@alexcarbongroup.com</a></p>
+</footer>
+<script>
+  // ====== EDIT YOUR CONTACT DETAILS HERE ======
+  const CONFIG = {
+    whatsapp: "200000000000",          // international format, digits only, no +
+    email: "info@alexcarbongroup.com"
+  };
+
+  // ====== TRANSLATIONS ======
+  const T = {
+    en: {
+      brandName:"ALEX CARBON GROUP", navHome:"Home", navHistory:"Our History", navProducts:"Products", navContact:"Contact Us",
+      heroTitle:"Alex Carbon Group", heroSub:"Quality carbon solutions built on decades of trust, precision and commitment.",
+      historyTitle:"Company History", historySub:"Our story",
+      historyP1:"Alex Carbon Group was founded with a clear vision: to deliver reliable, high-quality carbon products to customers across the region.",
+      historyP2:"Over the years we have grown from a small team into a trusted group, combining engineering know-how with a strong focus on customer service and integrity.",
+      historyP3:"Today we continue to expand our product range and partnerships while holding firmly to the values on which we were built.",
+      foundedYear:"2005", foundedLabel:"Year Founded",
+      tl1Title:"The Beginning", tl1Text:"Established as a single operation with a focus on quality and reliability.",
+      tl2Title:"Growth", tl2Text:"Expanded our product line and built lasting relationships with clients.",
+      tl3Title:"Today", tl3Text:"A group committed to innovation, sustainability and dependable service.",
+      productsTitle:"Our Products", productsSub:"What we offer",
+      p1Name:"Activated Carbon", p1Desc:"High-adsorption carbon suited for water, air and industrial filtration.",
+      p2Name:"Carbon Granules", p2Desc:"Consistent granule size and density for reliable performance in process systems.",
+      p3Name:"Carbon Powder", p3Desc:"Fine-grade powder for chemical, pharmaceutical and food-grade applications.",
+      galleryTitle:"Gallery", g1:"Production Line", g2:"Packaging", g3:"Warehouse", g4:"Quality Control", g5:"Finished Goods", g6:"Our Team",
+      openPage:"Open page →", contactTitle:"Contact Us", contactSub:"Send an order request or get in touch",
+      orderTitle:"Order Request", fName:"Full Name", phName:"Your full name", fCompany:"Company", phCompany:"Company name",
+      fPhone:"Phone / WhatsApp", phPhone:"+20 ...", fEmail:"Email", phEmail:"you@example.com",
+      fProduct:"Product", optSelect:"Select a product", optOther:"Other", fQty:"Quantity", phQty:"e.g. 500",
+      fMsg:"Message / Details", phMsg:"Delivery location, specifications, timeline...",
+      submit:"Send Order Request", sentMsg:"Thank you! Your request has been prepared. Please confirm it in WhatsApp.",
+      formNote:"Submitting opens WhatsApp with your request pre-filled.",
+      detailsTitle:"Get in Touch", lblPhone:"Phone", lblWhatsapp:"Mobile / WhatsApp", chatWa:"Chat on WhatsApp",
+      lblEmail:"Email", lblWeb:"Website", lblAddress:"Address", address:"Alexandria, Egypt",
+      rights:"All rights reserved.",
+      waPrefix:"New order request", waFrom:"From", waCompany:"Company", waPhone:"Phone", waEmail:"Email", waProduct:"Product", waQty:"Quantity", waMsg:"Details"
+    },
+    ar: {
+      brandName:"مجموعة أليكس كربون", navHome:"الرئيسية", navHistory:"تاريخنا", navProducts:"المنتجات", navContact:"اتصل بنا",
+      heroTitle:"مجموعة أليكس كربون", heroSub:"حلول كربونية عالية الجودة مبنية على عقود من الثقة والدقة والالتزام.",
+      historyTitle:"تاريخ الشركة", historySub:"قصتنا",
+      historyP1:"تأسست مجموعة أليكس كربون برؤية واضحة: تقديم منتجات كربونية موثوقة وعالية الجودة للعملاء في جميع أنحاء المنطقة.",
+      historyP2:"على مر السنين، تطورنا من فريق صغير إلى مجموعة موثوقة، نجمع بين الخبرة الهندسية والتركيز القوي على خدمة العملاء والنزاهة.",
+      historyP3:"ونواصل اليوم توسيع نطاق منتجاتنا وشراكاتنا، مع التمسك الراسخ بالقيم التي قامت عليها الشركة.",
+      foundedYear:"2005", foundedLabel:"سنة التأسيس",
+      tl1Title:"البداية", tl1Text:"تأسسنا كوحدة واحدة مع التركيز على الجودة والموثوقية.",
+      tl2Title:"النمو", tl2Text:"توسعنا في خط منتجاتنا وبنينا علاقات دائمة مع عملائنا.",
+      tl3Title:"اليوم", tl3Text:"مجموعة ملتزمة بالابتكار والاستدامة والخدمة الموثوقة.",
+      productsTitle:"منتجاتنا", productsSub:"ما نقدمه",
+      p1Name:"الكربون المنشط", p1Desc:"كربون عالي الامتزاز مناسب لتنقية المياه والهواء والتطبيقات الصناعية.",
+      p2Name:"حبيبات الكربون", p2Desc:"حجم وكثافة حبيبات ثابتة لأداء موثوق في أنظمة المعالجة.",
+      p3Name:"مسحوق الكربون", p3Desc:"مسحوق دقيق للتطبيقات الكيميائية والصيدلانية والغذائية.",
+      galleryTitle:"معرض الصور", g1:"خط الإنتاج", g2:"التعبئة والتغليف", g3:"المستودع", g4:"مراقبة الجودة", g5:"المنتجات النهائية", g6:"فريقنا",
+      openPage:"فتح الصفحة ←", contactTitle:"اتصل بنا", contactSub:"أرسل طلب شراء أو تواصل معنا",
+      orderTitle:"طلب شراء", fName:"الاسم الكامل", phName:"اسمك الكامل", fCompany:"الشركة", phCompany:"اسم الشركة",
+      fPhone:"الهاتف / واتساب", phPhone:"+20 ...", fEmail:"البريد الإلكتروني", phEmail:"you@example.com",
+      fProduct:"المنتج", optSelect:"اختر منتجاً", optOther:"أخرى", fQty:"الكمية", phQty:"مثال: 500",
+      fMsg:"الرسالة / التفاصيل", phMsg:"مكان التسليم، المواصفات، المدة الزمنية...",
+      submit:"إرسال طلب الشراء", sentMsg:"شكراً لك! تم تجهيز طلبك. يرجى تأكيده عبر واتساب.",
+      formNote:"عند الإرسال سيُفتح واتساب مع تعبئة الطلب مسبقاً.",
+      detailsTitle:"تواصل معنا", lblPhone:"الهاتف", lblWhatsapp:"الجوال / واتساب", chatWa:"راسلنا على واتساب",
+      lblEmail:"البريد الإلكتروني", lblWeb:"الموقع الإلكتروني", lblAddress:"العنوان", address:"الإسكندرية، مصر",
+      rights:"جميع الحقوق محفوظة.",
+      waPrefix:"طلب شراء جديد", waFrom:"من", waCompany:"الشركة", waPhone:"الهاتف", waEmail:"البريد", waProduct:"المنتج", waQty:"الكمية", waMsg:"التفاصيل"
+    }
+  };
+
+  let currentLang = "en";
+
+  function applyLang(lang){
+    currentLang = lang;
+    localStorage.setItem("acgLang", lang);
+    const dict = T[lang];
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const key = el.getAttribute("data-i18n");
+      if (dict[key] !== undefined) el.textContent = dict[key];
+    });
+    document.querySelectorAll("[data-i18n-ph]").forEach(el => {
+      const key = el.getAttribute("data-i18n-ph");
+      if (dict[key] !== undefined) el.placeholder = dict[key];
+    });
+    document.getElementById("langToggle").textContent = lang === "ar" ? "English" : "عربي";
+    document.title = lang === "ar" ? "أليكس كربون | مجموعة أليكس كربون" : "ACG | Alex Carbon Group";
+  }
+
+  document.getElementById("langToggle").addEventListener("click", () => {
+    applyLang(currentLang === "en" ? "ar" : "en");
+  });
+
+  // Order form -> opens WhatsApp with the request pre-filled
+  const _of = document.getElementById("orderForm"); if (_of) _of.addEventListener("submit", e => {
+    e.preventDefault();
+    const d = T[currentLang];
+    const v = id => document.getElementById(id).value.trim();
+    const lines = [
+      `*${d.waPrefix}*`,
+      `${d.waFrom}: ${v("fName")}`,
+      `${d.waCompany}: ${v("fCompany") || "-"}`,
+      `${d.waPhone}: ${v("fPhone")}`,
+      `${d.waEmail}: ${v("fEmail") || "-"}`,
+      `${d.waProduct}: ${v("fProduct")}`,
+      `${d.waQty}: ${v("fQty")}`,
+      `${d.waMsg}: ${v("fMsg") || "-"}`
+    ];
+    const url = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(lines.join("\n"))}`;
+    window.open(url, "_blank", "noopener");
+    document.getElementById("sentMsg").style.display = "block";
+  });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+  applyLang(localStorage.getItem("acgLang") || "en");
+
+  // Scroll-reveal animations
+  document.querySelectorAll(".wrap > *, .timeline > *").forEach((el, i) => {
+    el.classList.add("reveal", "d" + ((i % 3) + 1));
+  });
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
